@@ -1,0 +1,28 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Todo;
+use Illuminate\Container\Attributes\DB;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+
+class TodoSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+    
+    Todo::factory()->count(100)
+        ->create();
+
+        Todo::create([
+            'name' => 'test to do',
+            'description' => 'test description',
+        ]);
+         
+    }
+}
